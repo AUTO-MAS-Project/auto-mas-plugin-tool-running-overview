@@ -14,6 +14,7 @@ from app.plugin.calls import CallGate
 from app.plugin.frontend import MountedFrontend
 from app.plugin.http import HttpRegistry
 from app.plugin.types import PluginState
+from auto_mas_core import ToolPlugin
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 
@@ -42,7 +43,14 @@ async def test_native_overview_panel_served(monkeypatch):
     monkeypatch.setattr(Config, "plugin_registry", registry)
     gate = CallGate()
     monkeypatch.setitem(Plugin._calls, registry[record_uid].uid, gate)
-    frontend = MountedFrontend.load(PACKAGE, NAME, None, None, gate)
+    frontend = MountedFrontend.load(
+        PACKAGE,
+        NAME,
+        None,
+        None,
+        gate,
+        tool=issubclass(running_overview.PLUGIN, ToolPlugin),
+    )
     assert frontend is not None
     assert frontend.diagnostics == []
     assert [(b.surface, b.page) for b in frontend.bindings] == [("tools", "overview")]
