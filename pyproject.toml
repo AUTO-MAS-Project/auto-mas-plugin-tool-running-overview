@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "auto-mas-running-overview"
-version = "1.0.0"
+version = "1.0.1"
 description = "Preview running emulators and the connected desktop session in AUTO-MAS Tools"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
