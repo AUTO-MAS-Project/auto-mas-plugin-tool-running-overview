@@ -14,6 +14,7 @@ keywords = ["auto-mas-plugin", "auto-mas-id:running_overview"]
 dependencies = ["auto-mas-core>=5.10.0b4,<5.11", "pillow"]
 
 [project.urls]
+Changelog = "https://github.com/AUTO-MAS-Project/auto-mas-plugin-tool-running-overview/blob/main/CHANGELOG.md"
 Repository = "https://github.com/AUTO-MAS-Project/auto-mas-plugin-tool-running-overview"
 
 [tool.setuptools.packages.find]

@@ -71,7 +71,11 @@
 
 宿主已按开发文档准备 E2E 环境后，运行 `python tests/run_host_e2e.py <宿主源码目录> <wheel路径>` 验证实际安装、工具页启停与按需取帧。
 
+日常修改按[更新日志碎片规则](changelog.d/README.md)提交，已发布的变更见[更新日志](https://github.com/AUTO-MAS-Project/auto-mas-plugin-tool-running-overview/blob/main/CHANGELOG.md)。
+
 ### 发布到 PyPI
+
+发版 PR 同步目标分支后，由维护者打 `release` 标签；提升 `pyproject.toml` 版本号，运行 `python scripts/changelog.py collect`，把生成的版本段和已收录碎片的删除一起提交。
 
 手动运行 `publish.yml` 只做验收。演练和发布都按插件的 `auto-mas-core` 声明匹配主仓的 `sdk/v*` 标签，允许依赖开发版 SDK（`.devN`）发包。发布前请完成演练并核对 PyPI 可信发布者配置。
 
